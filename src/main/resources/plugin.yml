@@ -1,0 +1,25 @@
+name: DayNightPlugin
+version: '${version}'
+main: io.github.drveller.daynight.DayNightPlugin
+api-version: '26.4.1'
+description: Set separate day and night lengths for each world.
+author: DrVeller
+website: https://github.com/DrVeller-yo/DayNightPlugin
+
+commands:
+  daynight:
+    description: Show or change day and night lengths.
+    usage: /daynight help
+    aliases:
+      - dn
+
+permissions:
+  daynight.use:
+    description: Use /daynight help and /daynight status.
+    default: true
+  daynight.set:
+    description: Change day and night lengths and reset worlds.
+    default: op
+  daynight.reload:
+    description: Reload the plugin configuration.
+    default: op
