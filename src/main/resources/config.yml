@@ -1,0 +1,63 @@
+# DayNightPlugin: отдельная длительность дня и ночи для каждого мира.
+# Целевая версия: Paper 26.4.1.
+# После изменения файла выполните команду /daynight reload.
+
+# Включает или выключает плагин.
+# При значении false плагин возвращает часам обычную скорость 1.0.
+enabled: true
+
+# Значения для миров, у которых нет записи в разделе worlds.
+# Длительность указывается в секундах: целое число от 1 до 86400.
+# Ванильные значения: день 600, ночь 600 (по 10 минут).
+defaults:
+  day-length-seconds: 600
+  night-length-seconds: 600
+
+# Настройки для отдельных миров (необязательные переопределения).
+# Команда /daynight set сама добавляет сюда нужный мир, а /daynight reset удаляет запись.
+# Пример:
+# worlds:
+#   - name: world
+#     day-length-seconds: 300
+#     night-length-seconds: 900
+# Если не указать day-length-seconds или night-length-seconds, берётся значение из defaults.
+worlds: []
+
+# Тексты сообщений. Цвета задаются символами & (например, &a, &c, &f).
+# Для списка help каждая строка выводится отдельно. Префикс добавляется к первой строке.
+messages:
+  prefix: "&6[DayNight]&r "
+  no-permission: "&cНедостаточно прав."
+  world-required: "&cУкажите мир. Использование: &f/{label} {usage}"
+  unknown-world: "&cМир &f{world}&c не найден."
+  invalid-number: "&cДлина должна быть целым числом от {min} до {max} секунд."
+  help:
+    - "&eКоманды DayNightPlugin:"
+    - "&f/{label} status [мир] &7- показать настройки и время"
+    - "&f/{label} set day <секунды> [мир] &7- задать длину дня"
+    - "&f/{label} set night <секунды> [мир] &7- задать длину ночи"
+    - "&f/{label} set both <день> <ночь> [мир] &7- задать день и ночь"
+    - "&f/{label} reset [мир] &7- вернуть значения по умолчанию"
+    - "&f/{label} reload &7- перечитать config.yml"
+  set-day: "&aДлина дня для мира &f{world}&a сохранена: &f{day} с&a (&f{day-minutes} мин&a)."
+  set-night: "&aДлина ночи для мира &f{world}&a сохранена: &f{night} с&a (&f{night-minutes} мин&a)."
+  set-both: "&aДля мира &f{world}&a сохранено: день &f{day} с&a, ночь &f{night} с&a."
+  reset: "&aДля мира &f{world}&a восстановлены значения по умолчанию: день &f{day} с&a, ночь &f{night} с&a."
+  status:
+    - "&eМир &f{world}&e:"
+    - "&7  День: &f{day} с &7({day-minutes} мин)"
+    - "&7  Ночь: &f{night} с &7({night-minutes} мин)"
+    - "&7  Сейчас: &f{phase}&7, время &f{time} &7({clock}), скорость часов &f{rate}"
+    - "&7  Источник настроек: &f{source}"
+  status-no-clock:
+    - "&eМир &f{world}&e:"
+    - "&7  У этого мира нет игровых часов, поэтому время в нём не меняется."
+  reloaded: "&aКонфигурация перечитана. Загружено миров: &f{worlds}&a."
+  reload-failed: "&cНе удалось перечитать config.yml. Проверьте синтаксис YAML и консоль сервера."
+  save-failed: "&cНе удалось сохранить config.yml. Проверьте консоль сервера."
+  plugin-disabled: "&eПлагин выключен в config.yml (enabled: false), поэтому изменения пока не применяются."
+  clock-missing: "&eУ мира &f{world}&e нет игровых часов, поэтому время в нём не меняется."
+  phase-day: "день"
+  phase-night: "ночь"
+  source-world: "настройки мира"
+  source-default: "значения по умолчанию"
